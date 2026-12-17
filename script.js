@@ -32,7 +32,7 @@ const B0=products.length-BUNDLES.length,minB=Math.min(...BUNDLES.map(b=>b.price)
 const SOCIAL={instagram:'',tiktok:''};
 const ICON={"wa": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"currentColor\" aria-hidden=\"true\"><path d=\"M17.472 14.382c-.297-.149-1.758-.867-2.03-.967-.273-.099-.471-.148-.67.15-.197.297-.767.966-.94 1.164-.173.199-.347.223-.644.075-.297-.15-1.255-.463-2.39-1.475-.883-.788-1.48-1.761-1.653-2.059-.173-.297-.018-.458.13-.606.134-.133.298-.347.446-.52.149-.174.198-.298.298-.497.099-.198.05-.371-.025-.52-.075-.149-.669-1.612-.916-2.207-.242-.579-.487-.5-.669-.51-.173-.008-.371-.01-.57-.01-.198 0-.52.074-.792.372-.272.297-1.04 1.016-1.04 2.479 0 1.462 1.065 2.875 1.213 3.074.149.198 2.096 3.2 5.077 4.487.709.306 1.262.489 1.694.625.712.227 1.36.195 1.871.118.571-.085 1.758-.719 2.006-1.413.248-.694.248-1.289.173-1.413-.074-.124-.272-.198-.57-.347m-5.421 7.403h-.004a9.87 9.87 0 01-5.031-1.378l-.361-.214-3.741.982.998-3.648-.235-.374a9.86 9.86 0 01-1.51-5.26c.001-5.45 4.436-9.884 9.888-9.884 2.64 0 5.122 1.03 6.988 2.898a9.825 9.825 0 012.893 6.994c-.003 5.45-4.437 9.884-9.885 9.884m8.413-18.297A11.815 11.815 0 0012.05 0C5.495 0 .16 5.335.157 11.892c0 2.096.547 4.142 1.588 5.945L.057 24l6.305-1.654a11.882 11.882 0 005.683 1.448h.005c6.554 0 11.89-5.335 11.893-11.893a11.821 11.821 0 00-3.48-8.413Z\"/></svg>", "ig": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"3\" width=\"18\" height=\"18\" rx=\"5.5\"/><circle cx=\"12\" cy=\"12\" r=\"4.2\"/><circle cx=\"17.4\" cy=\"6.6\" r=\"1\" fill=\"currentColor\" stroke=\"none\"/></svg>", "tt": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2.2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M15 3v11.2a4.2 4.2 0 1 1-4.2-4.2\"/><path d=\"M15 3c.3 2.6 2 4.3 4.6 4.6\"/></svg>", "ml": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><rect x=\"3\" y=\"5\" width=\"18\" height=\"14\" rx=\"3\"/><path d=\"m4 8 8 6 8-6\"/></svg>", "mp": "<svg viewBox=\"0 0 24 24\" width=\"22\" height=\"22\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"2\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M12 21s-7-6.2-7-11.5a7 7 0 0 1 14 0C19 14.800 12 21 12 21Z\"/><circle cx=\"12\" cy=\"9.5\" r=\"2.5\"/></svg>"};
 const soc=[['https://wa.me/'+WA,'WhatsApp',ICON.wa],SOCIAL.instagram&&[SOCIAL.instagram,'Instagram',ICON.ig],SOCIAL.tiktok&&[SOCIAL.tiktok,'TikTok',ICON.tt],['mailto:aurabilqis147@gmail.com','Email',ICON.ml],['https://www.google.com/maps/search/?api=1&query=Jalan+Slamet+Riyadi+Keprabon+Surakarta','Lokasi di Google Maps',ICON.mp]].filter(Boolean).map(([u,t,i])=>`<a href="${u}" target="_blank" rel="noopener" aria-label="${t}" title="${t}">${i}</a>`).join('');
-const pages=[['index','Beranda'],['menu','Menu'],['payment','Hubungi Kami'],['about','Tentang'],['articles','Artikel'],['location','Lokasi']];
+const pages=[['index','Beranda'],['menu','Menu'],['payment','Hubungi Kami'],['about','Tentang'],['articles','Artikel'],['feedback','Kritik & Saran'],['location','Lokasi']];
 const cur=(location.pathname.split('/').pop()||'index.html').replace('.html','')||'index';
 const logo='<a class="logo" href="index.html">HideSpace<span>coffee & cafe</span></a>';
 document.body.insertAdjacentHTML('afterbegin',`<div class="promo">Paket hemat mulai ${rp(minB)} · Pesan lewat WhatsApp · Buka setiap hari 09.00–23.00 WIB</div><header class="wrap">${logo}<nav aria-label="Navigasi utama">${pages.map(([f,t])=>`<a href="${f}.html"${f==cur?' class="on" aria-current="page"':''}>${t}</a>`).join('')}</nav><a class="pill" href="menu.html">Pesan sekarang</a></header>`);
@@ -75,4 +75,114 @@ if(stage){
  btn.forEach((b,j)=>b.onclick=()=>{go(j);start()});
  stage.addEventListener('pointerenter',stop);stage.addEventListener('pointerleave',()=>{go(k);start()});
  go(0);start();
+}
+
+// video: pemutar foto sinematik, otomatis diganti video asli jika file/link YouTube tersedia
+// Isi di bawah ini jika punya video asli: file MP4 di folder videos/ atau ID video YouTube (contoh 'dQw4w9WgXcQ')
+const VIDEO={beranda:{file:'videos/beranda.mp4',poster:'videos/beranda.jpg',yt:''},iklan:{file:'videos/iklan.mp4',poster:'videos/iklan.jpg',yt:''}};
+const PH=(id)=>`https://images.unsplash.com/photo-${id}?auto=format&fit=crop&w=1600&q=85`;
+const REELS={
+produk:[['1445116572660-236099ec97a0','Tur HideSpace','Sudut nyaman untuk bersantai','Buka setiap hari 09.00–23.00 WIB'],['1461023058943-07fcbe16d735','Menu favorit','Kopi Susu Gula Aren','Rp22.000'],['1515823064-d6e0c04616a7','Menu favorit','Matcha Latte','Rp25.000'],['1534778101976-62847782c213','Menu favorit','Cafe Latte','Rp23.000'],['1555507036-ab1f4038808a','Teman minum kopi','Croissant Butter','Rp19.000'],['1501339847302-ac426a4a7cbb','Tur HideSpace','Selamat datang di HideSpace','Good Coffee. Cozy Space. Better Moments.']]};
+// video menu: foto tiap menu bergerak seperti kamera, tanpa teks dan harga.
+// Jika nanti ada rekaman asli, simpan sebagai videos/iklan.mp4 dan otomatis dipakai.
+function menuReel(r){
+ const still=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,user=still,seen=true;
+ r.classList.add('real','menu');
+ r.innerHTML=products.filter(p=>p.c!='paket').map(p=>`<div class="sl"><img src="${p.img.replace('w=700','w=1600')}" alt="${p.name}"></div>`).join('')+'<button type="button" class="rbtn"></button>';
+ const btn=r.querySelector('.rbtn');
+ const sync=()=>{r.classList.toggle('paused',user||!seen);btn.textContent=user?'▶':'❚❚';btn.setAttribute('aria-label',user?'Putar video':'Jeda video')};
+ const show=n=>{const sl=r.querySelectorAll('.sl');if(!sl.length)return;k=n%sl.length;sl.forEach((e,i)=>e.classList.toggle('on',i==k))};
+ r.querySelectorAll('.sl img').forEach(i=>i.onerror=()=>{const s=i.parentNode,on=s.classList.contains('on');s.remove();if(on)show(k)});
+ r.addEventListener('animationend',e=>{if(e.animationName.startsWith('cam'))show(k+1)});
+ r.onclick=e=>{if(e.target==btn){user=!user;sync()}else if(r.querySelector('.sl'))show(k+1)};
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()},{threshold:.25}).observe(r);
+ show(0);sync();
+ const v=document.createElement('video');v.preload='metadata';v.muted=v.loop=v.autoplay=v.controls=v.playsInline=true;
+ if(VIDEO.iklan.poster)v.poster=VIDEO.iklan.poster;
+ v.onloadedmetadata=()=>{r.onclick=null;r.innerHTML='';v.setAttribute('aria-label',r.getAttribute('aria-label'));r.appendChild(v);new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.25}).observe(v)};
+ v.src=VIDEO.iklan.file;
+}
+document.querySelectorAll('.reel').forEach(r=>{
+ if(r.dataset.reel=='menu')return menuReel(r);
+ const slides=REELS[r.dataset.reel],cfg=VIDEO[r.dataset.v]||{},loop=r.dataset.mode!='controls',ad=r.dataset.mode=='ad',still=matchMedia('(prefers-reduced-motion:reduce)').matches;let k=0,user=still,seen=true;
+ if(cfg.yt){r.classList.add('real');r.innerHTML=`<iframe src="https://www.youtube-nocookie.com/embed/${cfg.yt}?rel=0&modestbranding=1&playsinline=1${loop?`&autoplay=1&mute=1&loop=1&controls=${ad?1:0}&playlist=${cfg.yt}`:''}" title="${r.getAttribute('aria-label')}" allow="autoplay; encrypted-media; picture-in-picture" allowfullscreen loading="lazy"></iframe>`;return}
+ r.innerHTML=slides.map((x,i)=>`<div class="sl"><img src="${PH(x[0])}" alt="" ${i?'loading="lazy"':''} style="--tx:${['-2%','2%','-1.5%','1.5%'][i%4]};--ty:${['-1%','1%','1%','-1%'][i%4]}" onerror="this.style.visibility='hidden'"></div>`).join('')+'<div class="cap"><small></small><b></b><span></span></div><div class="bar">'+slides.map(()=>'<i></i>').join('')+'</div><button type="button" class="rbtn" aria-label="Jeda video"></button>';
+ const sl=[...r.querySelectorAll('.sl')],bars=[...r.querySelectorAll('.bar i')],cap=r.querySelector('.cap'),btn=r.querySelector('.rbtn');
+ const sync=()=>{r.classList.toggle('paused',user||!seen);btn.textContent=user?'▶':'❚❚';btn.setAttribute('aria-label',user?'Putar video':'Jeda video')};
+ const show=n=>{k=(n+slides.length)%slides.length;const x=slides[k];sl.forEach((e,i)=>e.classList.toggle('on',i==k));bars.forEach((b,i)=>{b.classList.remove('on','done');if(i<k)b.classList.add('done')});void r.offsetWidth;bars[k].classList.add('on');
+  cap.classList.remove('in');void cap.offsetWidth;cap.children[0].textContent=x[1];cap.children[1].textContent=x[2];cap.children[2].textContent=x[3];cap.classList.add('in')};
+ bars.forEach((b,i)=>b.onclick=()=>show(i));
+ r.querySelector('.bar').addEventListener('animationend',e=>{if(e.animationName=='rprog')show(k+1)});
+ btn.onclick=()=>{user=!user;sync()};
+ new IntersectionObserver(([e])=>{seen=e.isIntersecting;sync()},{threshold:.25}).observe(r);
+ show(0);sync();
+ // jika video asli tersedia, ganti pemutar foto
+ const v=document.createElement('video');v.preload='metadata';v.muted=true;v.src=cfg.file||'';
+ v.onloadedmetadata=()=>{r.classList.add('real');r.innerHTML='';v.className='';v.playsInline=true;if(cfg.poster)v.poster=cfg.poster;if(loop){v.loop=true;v.autoplay=true;v.controls=true;v.setAttribute('aria-label',r.getAttribute('aria-label'));new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.25}).observe(v)}else{v.muted=false;v.controls=true}r.appendChild(v)};
+});
+
+// formulir kritik & saran
+const fbForm=$('#fb');
+if(fbForm){
+ const RATE=['','Sangat buruk','Kurang baik','Cukup','Baik','Sangat baik'];
+ const GROUPS={'Pelayanan':['Staf kurang ramah','Respons staf lambat','Pesanan salah atau tertukar','Antrean terlalu lama','Informasi menu/promo kurang jelas'],
+ 'Minuman':['Rasa tidak sesuai','Terlalu manis atau kurang manis','Permintaan gula/es/susu tidak diikuti','Suhu minuman kurang pas','Penyajian kurang rapi'],
+ 'Makanan':['Makanan kurang hangat','Rasa kurang enak','Porsi terlalu sedikit','Menu sering habis','Penyajian terlalu lama'],
+ 'Kebersihan':['Meja atau lantai kotor','Peralatan makan kurang bersih','Toilet kurang bersih','Ada serangga'],
+ 'Tempat & fasilitas':['Kursi/meja kurang nyaman','Tempat duduk penuh','Terlalu bising','Ruangan terlalu panas atau dingin','WiFi lambat','Colokan kurang','Parkir sulit'],
+ 'Harga & pembayaran':['Harga terlalu mahal','Pembayaran/QRIS bermasalah','Promo tidak bisa dipakai','Total tagihan tidak sesuai']};
+ const IDEAS=['Tambah variasi menu','Tambah paket hemat','Percepat penyajian','Tambah tempat duduk','Tambah colokan dan perkuat WiFi','Perpanjang jam buka'];
+ const PHOTO_TAGS=['Minuman','Makanan / camilan','Kebersihan area / meja','Suasana & fasilitas','Struk / pesanan'];
+ const box=(n,g,t)=>`<label class="chk"><input type="checkbox" name="${n}" data-g="${g}" value="${t}"><span>${t}</span></label>`;
+ $('#fStars').innerHTML=[5,4,3,2,1].map(n=>`<input class="sr" type="radio" name="rate" id="s${n}" value="${n}"><label for="s${n}" title="${RATE[n]}">★<span class="sr">${n} bintang, ${RATE[n]}</span></label>`).join('');
+ $('#fGroups').innerHTML=Object.entries(GROUPS).map(([g,l])=>`<div class="grp"><h3>${g}</h3>${l.map(t=>box('issue',g,t)).join('')}</div>`).join('');
+ $('#fIdeas').innerHTML=IDEAS.map(t=>box('idea','',t)).join('');
+ $('#fPhotoTags').innerHTML=PHOTO_TAGS.map(t=>`<label class="chip"><input class="sr" type="checkbox" name="ptag" value="${t}"><span>${t}</span></label>`).join('');
+ const st=$('#fStatus'),say=(m,ok)=>{st.textContent=m;st.className=ok?'ok':'err'},ok=$('#fOk');
+ const fileIn=$('#fFile'),drop=$('#fDrop'),prev=$('#fPrev'),hint=$('#fPhotoHint'),shareBtn=$('#fShare');
+ let photos=[],urls=[];
+ const renderPhotos=()=>{
+  urls.forEach(u=>URL.revokeObjectURL(u));urls=[];
+  prev.innerHTML=photos.map((f,i)=>{const u=URL.createObjectURL(f);urls.push(u);return `<figure><img src="${u}" alt="Pratinjau foto ${i+1}: ${f.name}"><figcaption title="${f.name}">${f.name}</figcaption><button type="button" data-rm="${i}" aria-label="Hapus foto ${f.name}">×</button></figure>`}).join('');
+  hint.hidden=!photos.length;
+  shareBtn.hidden=!(photos.length&&navigator.canShare&&navigator.canShare({files:photos}));
+ };
+ const addPhotos=fl=>{
+  const errs=[];
+  [...fl].forEach(f=>{
+   if(!f.type.startsWith('image/'))return errs.push(`${f.name} bukan file gambar.`);
+   if(f.size>5*1024*1024)return errs.push(`${f.name} melebihi batas 5 MB.`);
+   if(photos.length>=4)return errs.push('Maksimal 4 foto yang dapat disertakan.');
+   if(!photos.some(p=>p.name==f.name&&p.size==f.size))photos.push(f);
+  });
+  renderPhotos();
+  if(errs.length)say(errs[0]);else say('');
+ };
+ fileIn.onchange=()=>{addPhotos(fileIn.files);fileIn.value=''};
+ prev.onclick=e=>{const b=e.target.closest('button[data-rm]');if(!b)return;photos.splice(+b.dataset.rm,1);renderPhotos();say('')};
+ ['dragenter','dragover'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.add('drag')}));
+ ['dragleave','drop'].forEach(ev=>drop.addEventListener(ev,e=>{e.preventDefault();drop.classList.remove('drag')}));
+ drop.addEventListener('drop',e=>addPhotos(e.dataTransfer.files));
+ // "semuanya baik" dan daftar masalah saling meniadakan
+ fbForm.addEventListener('change',e=>{const t=e.target;if(t==fileIn)return;say('');
+  if(t.name=='rate')$('#rateTxt').textContent=RATE[t.value]+' ('+t.value+'/5)';
+  if(t==ok&&ok.checked)fbForm.querySelectorAll('[name=issue]').forEach(x=>x.checked=false);
+  if(t.name=='issue'&&t.checked)ok.checked=false});
+ const build=()=>{const rate=+((fbForm.elements.rate||{}).value||0),issues={},ideas=[...fbForm.querySelectorAll('[name=idea]:checked')].map(x=>x.value),ptags=[...fbForm.querySelectorAll('[name=ptag]:checked')].map(x=>x.value);
+  fbForm.querySelectorAll('[name=issue]:checked').forEach(x=>(issues[x.dataset.g]=issues[x.dataset.g]||[]).push(x.value));
+  const ks=Object.keys(issues);if(!rate&&!ok.checked&&!ks.length&&!ideas.length&&!ptags.length&&!photos.length){say('Pilih minimal satu: bintang, permasalahan, saran, atau foto.');return null}
+  const L=['Halo HideSpace Coffee, ini kritik & saran saya.'];
+  if(rate)L.push(`Penilaian: ${rate}/5 (${RATE[rate]})`);
+  if(ok.checked)L.push('Tidak ada masalah, semuanya baik.');
+  if(ks.length){L.push('','Permasalahan:');ks.forEach(g=>L.push(`- ${g}: ${issues[g].join(', ')}`))}
+  if(ideas.length)L.push('','Saran:',...ideas.map(t=>'- '+t));
+  if(ptags.length||photos.length){
+   L.push('','Foto:');
+   if(ptags.length)L.push(`- Kategori foto: ${ptags.join(', ')}`);
+   if(photos.length)L.push(`- Lampiran (${photos.length} foto): ${photos.map(f=>f.name).join(', ')} (akan saya kirim langsung di pesan ini)`);
+  }
+  return L.join('\n')};
+ fbForm.onsubmit=e=>{e.preventDefault();const m=build();if(!m)return;window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(m),'_blank');say(photos.length?`WhatsApp dibuka. Jangan lupa lampirkan ${photos.length} foto pilihanmu di kolom chat lalu tekan kirim.`:'WhatsApp dibuka. Tekan kirim untuk menyampaikan masukanmu.',1)};
+ $('#fMail').onclick=()=>{const m=build();if(!m)return;location.href='mailto:aurabilqis147@gmail.com?subject='+encodeURIComponent('Kritik & saran HideSpace Coffee')+'&body='+encodeURIComponent(m);say(photos.length?`Aplikasi email dibuka. Jangan lupa lampirkan ${photos.length} foto pilihanmu sebelum mengirim.`:'Aplikasi email dibuka. Tekan kirim di sana.',1)};
+ shareBtn.onclick=async()=>{const m=build();if(!m)return;try{await navigator.share({title:'Kritik & saran HideSpace Coffee',text:m,files:photos});say('Masukan dan foto siap dibagikan.',1)}catch(err){if(err.name!='AbortError')say('Gagal membagikan langsung. Gunakan tombol WhatsApp atau email.')}};
 }

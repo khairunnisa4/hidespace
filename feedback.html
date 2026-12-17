@@ -1,0 +1,15 @@
+<!doctype html>
+<html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Kritik & Saran | HideSpace Coffee</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css"></head><body>
+<main><section class="pageHead wrap"><h1>Kritik & saran untuk HideSpace</h1><p>Tidak perlu mengetik. Pilih yang sesuai dengan pengalamanmu, sertakan foto bila perlu, lalu kirim.</p></section>
+<section class="sec wrap"><form id="fb" class="fbForm" novalidate>
+<fieldset class="step"><legend><span>1</span>Penilaian keseluruhan</legend><div class="rateRow"><div class="stars" id="fStars"></div><b id="rateTxt">Belum dinilai</b></div></fieldset>
+<fieldset class="step"><legend><span>2</span>Permasalahan yang kamu alami</legend><label class="chk allok"><input type="checkbox" id="fOk"><span>Tidak ada masalah, semuanya baik</span></label><div class="groups" id="fGroups"></div></fieldset>
+<fieldset class="step"><legend><span>3</span>Saran untuk kami <em>(opsional)</em></legend><div class="groups" id="fIdeas"></div></fieldset>
+<fieldset class="step"><legend><span>4</span>Sertakan foto <em>(opsional)</em></legend><p class="stepNote">Pilih kategori foto (jika ada) dan lampirkan hingga 4 foto untuk pratinjau sebelum dikirim.</p><div class="chips photoChips" id="fPhotoTags" role="group" aria-label="Kategori foto"></div><label class="drop" id="fDrop" for="fFile"><b>Klik untuk pilih foto atau seret ke sini</b><small>Format JPG, PNG, atau WEBP · Maksimal 4 foto (masing-masing maks 5 MB)</small></label><input class="sr" id="fFile" type="file" accept="image/*" multiple><div class="prev" id="fPrev" aria-live="polite"></div><p class="fine2" id="fPhotoHint" hidden>Catatan: Tautan WhatsApp/email tidak dapat menyisipkan file otomatis. Setelah terbuka, lampirkan kembali foto yang kamu pilih di kolom pesan.</p></fieldset>
+<div class="submitRow"><button class="btn" type="submit">Kirim lewat WhatsApp</button><button class="btn outline" type="button" id="fMail">Kirim lewat email</button><button class="btn outline" type="button" id="fShare" hidden>Bagikan beserta foto</button></div>
+<p id="fStatus" role="status" aria-live="polite"></p>
+</form></section></main>
+<script src="script.js"></script></body></html>

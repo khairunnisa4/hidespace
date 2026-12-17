@@ -1,0 +1,4 @@
+beranda.mp4 : video pembuatan minuman untuk Beranda.
+iklan.mp4   : video promosi produk tanpa teks, dibuat dari gambar produk.
+arsip/      : video lama.
+Ganti video dengan menimpa file bernama sama (MP4 H.264, 16:9).
