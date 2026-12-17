@@ -3,13 +3,15 @@
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<main><section class="pageHead wrap"><h1>Kritik & saran untuk HideSpace</h1><p>Tidak perlu mengetik. Pilih yang sesuai dengan pengalamanmu, sertakan foto bila perlu, lalu kirim.</p></section>
+<main><section class="pageHead wrap" style="--foto:url('https://images.unsplash.com/photo-1509042239860-f550ce710b93?auto=format&amp;fit=crop&amp;w=1600&amp;q=80')"><h1>Komplain & layanan pelanggan</h1><p>Pilih topiknya, klik produk yang dimaksud, lalu kirim lewat WhatsApp atau email.</p></section>
 <section class="sec wrap"><form id="fb" class="fbForm" novalidate>
-<fieldset class="step"><legend><span>1</span>Penilaian keseluruhan</legend><div class="rateRow"><div class="stars" id="fStars"></div><b id="rateTxt">Belum dinilai</b></div></fieldset>
-<fieldset class="step"><legend><span>2</span>Permasalahan yang kamu alami</legend><label class="chk allok"><input type="checkbox" id="fOk"><span>Tidak ada masalah, semuanya baik</span></label><div class="groups" id="fGroups"></div></fieldset>
-<fieldset class="step"><legend><span>3</span>Saran untuk kami <em>(opsional)</em></legend><div class="groups" id="fIdeas"></div></fieldset>
-<fieldset class="step"><legend><span>4</span>Sertakan foto <em>(opsional)</em></legend><p class="stepNote">Pilih kategori foto (jika ada) dan lampirkan hingga 4 foto untuk pratinjau sebelum dikirim.</p><div class="chips photoChips" id="fPhotoTags" role="group" aria-label="Kategori foto"></div><label class="drop" id="fDrop" for="fFile"><b>Klik untuk pilih foto atau seret ke sini</b><small>Format JPG, PNG, atau WEBP · Maksimal 4 foto (masing-masing maks 5 MB)</small></label><input class="sr" id="fFile" type="file" accept="image/*" multiple><div class="prev" id="fPrev" aria-live="polite"></div><p class="fine2" id="fPhotoHint" hidden>Catatan: Tautan WhatsApp/email tidak dapat menyisipkan file otomatis. Setelah terbuka, lampirkan kembali foto yang kamu pilih di kolom pesan.</p></fieldset>
-<div class="submitRow"><button class="btn" type="submit">Kirim lewat WhatsApp</button><button class="btn outline" type="button" id="fMail">Kirim lewat email</button><button class="btn outline" type="button" id="fShare" hidden>Bagikan beserta foto</button></div>
+<p class="fxLabel">Pilih topik layanan</p><div class="fxTopics" id="fTopics" role="group" aria-label="Topik layanan"></div>
+<div class="fxBox" data-t="komplain tanya acara"><div class="fxHead"><h2 id="pTitle"></h2><button type="button" class="fxClear" id="pClear" hidden></button></div><div class="fxCats" id="pCats"></div><div class="fxList" id="pList"></div><div class="fxPicked" id="pPicked" aria-live="polite"></div></div>
+<div data-t="komplain"><h2>Pilih bagian keluhan</h2><div class="fxCats" id="kTabs"></div><p class="stepNote" id="kDesc"></p><div id="kOpts"></div></div>
+<div data-t="tanya saran"><h2 id="qTitle"></h2><div id="qOpts"></div></div>
+<div class="fields" data-t="acara"><label>Jumlah porsi<input type="number" id="aQty" min="1" inputmode="numeric"></label><label>Tanggal acara<input type="date" id="aDate"></label></div>
+<div><h2>Catatan <small>(opsional)</small></h2><textarea id="fNote" rows="3" aria-label="Catatan" placeholder="Tambahkan cerita atau detail lain"></textarea></div>
+<div class="submitRow"><button class="btn" type="submit">Kirim lewat WhatsApp</button><button class="btn outline" type="button" id="fMail">Kirim lewat email</button></div>
 <p id="fStatus" role="status" aria-live="polite"></p>
 </form></section></main>
 <script src="script.js"></script></body></html>

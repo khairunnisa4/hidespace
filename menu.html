@@ -1,11 +1,12 @@
 <!doctype html>
 <html lang="id"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Menu | HideSpace Coffee</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Fraunces:ital,wght@0,300;0,500;1,300;1,500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="style.css"></head><body>
-<main><section class="menuTop wrap"><h1>Menu HideSpace</h1><p>Harga satuan, tanpa rentang. Pilih menu lalu pesan lewat WhatsApp.</p></section>
+<main class="mn"><section class="mnHero wrap"><h1>Menu HideSpace, <em>pilih sesukamu.</em></h1><p>Jelajahi kopi, non-kopi, camilan, dan paket hemat. Pilih menunya lalu pesan lewat WhatsApp.</p></section>
+<p class="mnNote wrap">Harga yang tampil adalah harga satuan atau harga per paket.</p>
+<section class="mnBody wrap"><div class="tabs" role="group" aria-label="Kategori menu"><button class="tab" data-c="paket" type="button">Paket Hemat</button><button class="tab" data-c="coffee" type="button">Coffee</button><button class="tab" data-c="noncoffee" type="button">Non-Coffee</button><button class="tab" data-c="food" type="button">Food &amp; Snacks</button><button class="tab" data-c="all" type="button">Semua Menu</button></div><div class="menuPage"><div id="products" class="grid"></div></div></section>
 <section class="wrap menuReel"><div class="reel" data-reel="menu" data-v="iklan" data-mode="ad" role="region" aria-label="Video pilihan menu HideSpace"></div></section>
-<div class="tabs wrap" role="tablist" aria-label="Kategori menu"><button class="tab on" data-c="all" type="button">Semua</button><button class="tab" data-c="paket" type="button">Paket Hemat</button><button class="tab" data-c="coffee" type="button">Coffee</button><button class="tab" data-c="noncoffee" type="button">Non-Coffee</button><button class="tab" data-c="food" type="button">Food & Snacks</button></div>
-<section class="menuPage wrap"><div id="products" class="grid"></div></section></main>
+</main>
 <aside class="cart" aria-label="Keranjang pesanan"><div><h3>Keranjang pesanan</h3><p id="cartText">Belum ada menu yang dipilih.</p></div><div><label for="paymentMethod">Metode pembayaran</label><select id="paymentMethod"><option value="Konfirmasi melalui WhatsApp">WhatsApp (konfirmasi pesanan)</option><option value="Transfer bank">Transfer bank</option><option value="QRIS / e-wallet">QRIS / e-wallet</option><option value="Tunai saat mengambil pesanan">Tunai saat mengambil pesanan</option></select></div><div class="cartAct"><strong class="total" id="total"></strong><button class="btn" id="checkout" type="button">Pesan via WhatsApp</button></div></aside>
 <script src="script.js"></script></body></html>
