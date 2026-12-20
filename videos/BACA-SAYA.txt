@@ -2,3 +2,13 @@ beranda.mp4 : video pembuatan minuman untuk Beranda.
 iklan.mp4   : video promosi produk tanpa teks, dibuat dari gambar produk.
 arsip/      : video lama.
 Ganti video dengan menimpa file bernama sama (MP4 H.264, 16:9).
+
+Cara mengganti video Beranda:
+1. Siapkan klip close-up proses membuat minuman (grinding, espresso, steam milk, latte art, matcha) dari sumber berlisensi bebas pakai.
+2. Kompres: ffmpeg -i asli.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k beranda.mp4
+3. Timpa videos/beranda.mp4 (target maks. sekitar 6-8 MB, 15-30 detik). Foto sampul: ffmpeg -i beranda.mp4 -frames:v 1 -q:v 3 beranda.jpg
+4. Video otomatis autoplay (mute), loop, dan ada tombol suara.
+
+VIDEO HERO BERANDA: simpan video baru sebagai videos/hero.mp4 (dan videos/hero.jpg sebagai sampul).
+Jika file ini belum ada, hero tetap memakai foto menu seperti sekarang. Video lama beranda.mp4 tidak dipakai di hero.
+Kompres: ffmpeg -i asli.mp4 -vf "scale=1280:-2,fps=30" -c:v libx264 -crf 26 -preset slow -pix_fmt yuv420p -movflags +faststart -c:a aac -b:a 96k hero.mp4

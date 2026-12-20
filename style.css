@@ -99,12 +99,12 @@ footer .logo{color:#fff;font-size:30px}footer .logo span{color:#e6cdb0}footer p{
 .stage{position:relative;overflow:hidden;color:#f4e8d9;background:radial-gradient(ellipse at 50% 55%,#4a2a17 0,#22130b 45%,#120a06 100%);min-height:clamp(600px,calc(100vh - 118px),760px);display:grid;grid-template-columns:1fr 1.1fr 1fr;align-items:center;gap:20px;padding-top:40px;padding-bottom:40px}
 .stage>*{position:relative;z-index:2}.stage .ghost,.stage .beans{position:absolute;z-index:0}
 .ghost{inset:0;display:flex;align-items:center;overflow:hidden;pointer-events:none}
-.ghost span{white-space:nowrap;font:500 clamp(120px,19vw,260px)/1 'Playfair Display',serif;color:#f4e8d9;opacity:.06;animation:drift 50s linear infinite alternate}
+.ghost span{white-space:nowrap;font:500 clamp(120px,19vw,260px)/1 'Fraunces',serif;color:#f4e8d9;opacity:.06;animation:drift 50s linear infinite alternate}
 @keyframes drift{from{transform:translateX(5%)}to{transform:translateX(-35%)}}
 .beans{inset:0;pointer-events:none;z-index:1}
 .bean{position:absolute;left:var(--x);top:var(--y);width:var(--s);height:calc(var(--s)*1.33);filter:blur(var(--b));animation:floaty 7s ease-in-out var(--d) infinite;transform:rotate(var(--r))}
 @keyframes floaty{0%,100%{transform:translateY(0) rotate(var(--r))}50%{transform:translateY(-26px) rotate(calc(var(--r) + 35deg))}}
-.stage h2,.stage h1{font-family:'Playfair Display',serif}
+.stage h2,.stage h1{font-family:'Fraunces',serif}
 .sLeft h2{font-size:clamp(34px,4vw,56px);font-weight:500;line-height:1.1;margin-bottom:16px}
 .sLeft p{color:#d9c6b0;max-width:340px;margin:0 0 20px}
 .sPrice{font-size:clamp(46px,5.5vw,72px);font-weight:800;color:#e3b274;letter-spacing:-.03em;line-height:1;margin-bottom:26px}
@@ -272,7 +272,7 @@ textarea{resize:vertical;margin-top:0}textarea:focus,.fields input:focus,.fields
 
 /* beranda */
 .home main{background:#fbf5ef}
-.home main h1,.home main h2{font-family:'Playfair Display',Georgia,serif;font-weight:700;letter-spacing:-.01em}
+.home main h1,.home main h2{font-family:'Fraunces',Georgia,serif;font-weight:700;letter-spacing:-.01em}
 .home .stage.hx{display:grid;grid-template-columns:1fr 1.25fr;gap:0;padding:0;min-height:600px;align-items:stretch;background:#fbf5ef;color:var(--ink);text-align:left}
 .hxText{align-self:center;padding:48px 24px 48px max(5vw,calc((100vw - 1200px)/2))}
 .hxText h1{font-size:clamp(38px,4.8vw,66px);line-height:1.08}.hxText h1 em{display:block;color:var(--brand)}
@@ -295,3 +295,71 @@ textarea{resize:vertical;margin-top:0}textarea:focus,.fields input:focus,.fields
 .home .pic{border-radius:24px 120px 24px 24px}
 .home .cta{border-radius:32px;margin:0 max(3%,calc((100% - 1240px)/2)) 40px}
 @media(max-width:960px){.home .stage.hx{grid-template-columns:1fr}.hxText{padding:36px 5%}.hxPhoto{min-height:520px;border-radius:64px 0 0 0}.hxCard{left:14px;right:14px;bottom:14px}.strip .box+.box{border-left:0;border-top:1px solid #ffffff33}}
+
+/* ===== sistem desain bersama ===== */
+:root{--serif:'Fraunces',Georgia,serif;--shadow:0 10px 30px #7b4a2a1f}
+html{scroll-behavior:smooth}
+h1,h2,h3,.logo{font-family:var(--serif);font-weight:500;letter-spacing:-.01em;line-height:1.15}
+.logo{font-weight:600}.logo span{font-family:'Plus Jakarta Sans',sans-serif}
+.price,.sPrice,.promo2 b,.big{font-family:var(--serif);font-weight:500}
+.price,.sPrice{font-style:italic}
+header{background:#ffffffeb;backdrop-filter:blur(10px);height:72px;border-bottom:1px solid var(--line)}
+nav{gap:6px}nav a{position:relative;padding:8px 14px;border:0;border-radius:999px;font-size:14.5px;transition:background .25s,color .25s}
+nav a:hover{background:var(--cream);color:var(--brand)}
+nav a.on{background:var(--tan);color:var(--brand);border:0}
+.pill,.btn{transition:background .25s,transform .25s,box-shadow .25s}
+.btn:hover,.pill:hover{transform:translateY(-2px);box-shadow:0 8px 20px #7b4a2a33}
+.btn{padding:13px 26px}
+.pageHead{min-height:340px}.pageHead h1{font-size:clamp(34px,4.6vw,56px);font-weight:500}.pageHead p{font-size:17px}
+.sec h2,.head h2{font-size:clamp(26px,3.4vw,40px)}
+.box,.card{box-shadow:0 1px 0 #fff inset}.box{transition:transform .25s,box-shadow .25s}.box:hover{transform:translateY(-3px);box-shadow:var(--shadow)}
+.box h3{font-size:22px}
+.ic{width:26px;height:26px;fill:none;stroke:var(--brand);stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.box>.ic{width:34px;height:34px;margin-bottom:14px}
+.info div{display:flex;gap:14px;align-items:flex-start}.info span{line-height:1.5}
+.acts2{display:flex;gap:12px;flex-wrap:wrap}
+.map{border-radius:24px;overflow:hidden;box-shadow:var(--shadow)}.map iframe{width:100%;min-height:420px;border:0;display:block}
+.contact{display:grid;grid-template-columns:repeat(2,1fr);gap:22px}.contact .box{display:flex;flex-direction:column;align-items:flex-start;gap:0}.contact .box p{margin-bottom:14px}.contact .big{display:block;font-size:28px;margin-bottom:18px}
+.gal{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:18px}.gal figure{margin:0;position:relative;border-radius:24px;overflow:hidden;height:340px}.gal figure:nth-child(2){margin-top:34px;height:306px}
+.gal img{width:100%;height:100%;object-fit:cover;transition:transform .6s}.gal figure:hover img{transform:scale(1.05)}
+.gal figcaption{position:absolute;left:14px;bottom:14px;background:#fbf5efe6;border-radius:999px;padding:6px 16px;font:700 13px 'Plus Jakarta Sans',sans-serif}
+.numbered{counter-reset:n}.numbered .box{counter-increment:n}.numbered .box:before{content:'0' counter(n);display:block;font:italic 500 34px var(--serif);color:var(--brand);margin-bottom:10px}
+.cta{border-radius:32px;margin-bottom:40px}
+footer .logo{color:#fff}
+@supports(animation-timeline:view()){.sec .card,.sec .box,.sec .pic,.gal figure{animation:rise both linear;animation-timeline:view();animation-range:entry 0% entry 35%}}
+@keyframes rise{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+@media(max-width:960px){.gal{grid-template-columns:1fr 1fr}.gal figure:first-child{grid-column:span 2}.gal figure,.gal figure:nth-child(2){margin-top:0;height:240px}.contact{grid-template-columns:1fr}}
+@media(prefers-reduced-motion:reduce){.sec .card,.sec .box,.sec .pic,.gal figure{animation:none!important}}
+
+/* penyeragaman font menu & warna latar */
+:root{--bg:#fbf5ef}
+body,.home main,.mn{background:var(--bg)}
+.sec.alt,.home .sec.alt{background:none}
+.mnHero h1{font-weight:500;font-size:clamp(34px,4.6vw,56px);letter-spacing:-.01em}
+.mnHero h1 em{font-style:normal}
+.mn .card h3{font-weight:500;font-size:19px;letter-spacing:-.01em}
+.mn .price,.mn .price small{font-weight:500}
+header{background:#fbf5efeb}
+.mn .tab:hover{background:var(--tan)}
+
+/* artikel & selengkapnya */
+.art{position:relative;transition:transform .25s,box-shadow .25s}.art:hover{transform:translateY(-4px);box-shadow:var(--shadow)}
+.stretch{position:absolute;inset:0;z-index:2}.stretch:focus-visible{outline:3px solid var(--brand);outline-offset:-3px;border-radius:var(--r)}
+.more2{display:inline-block;margin-top:14px;font-weight:700;font-size:14px;color:var(--brand);text-decoration:none;position:relative;z-index:3}
+a.more2:hover,.art:hover .more2{text-decoration:underline}
+.numbered .box{display:flex;flex-direction:column;align-items:flex-start}.numbered .box p{flex:1}
+.post{max-width:760px;padding-top:48px;padding-bottom:72px}.post h1{font-size:clamp(30px,4.4vw,46px);margin:14px 0 24px}
+.post img{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:24px;margin-bottom:28px;background:var(--tan)}
+.post p{font-size:18px;line-height:1.8;color:#4a3a2f;margin:0 0 20px}.back{color:var(--brand);font-weight:700;text-decoration:none}.back:hover{text-decoration:underline}
+.postNav{display:flex;gap:12px;flex-wrap:wrap;margin-top:36px}
+
+/* tombol suara video */
+.reel{position:relative}.reel video{width:100%;height:100%;object-fit:cover;display:block}
+.vsound{position:absolute;right:16px;bottom:16px;z-index:3;border:0;border-radius:999px;background:#2a1b12cc;color:#fff;font:700 13px 'Plus Jakarta Sans',sans-serif;padding:10px 16px;cursor:pointer;backdrop-filter:blur(6px);transition:background .2s}
+.vsound:hover{background:var(--brand)}
+@media(max-width:700px){.vsound{right:10px;bottom:10px;padding:8px 12px}}
+
+/* video hero */
+.hxVid{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:0}
+.hxPhoto.hasVid #sImg{display:none}.hxPhoto.hasVid:after{content:'';position:absolute;inset:0;background:linear-gradient(#2a1b1200 45%,#2a1b1299);pointer-events:none}
+.hxCard{z-index:2}.hxSound{top:16px;bottom:auto;right:16px}

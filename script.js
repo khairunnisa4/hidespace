@@ -118,7 +118,7 @@ document.querySelectorAll('.reel').forEach(r=>{
  show(0);sync();
  // jika video asli tersedia, ganti pemutar foto
  const v=document.createElement('video');v.preload='metadata';v.muted=true;v.src=cfg.file||'';
- v.onloadedmetadata=()=>{r.classList.add('real');r.innerHTML='';v.className='';v.playsInline=true;if(cfg.poster)v.poster=cfg.poster;if(loop){v.loop=true;v.autoplay=true;v.controls=true;v.setAttribute('aria-label',r.getAttribute('aria-label'));new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.25}).observe(v)}else{v.muted=false;v.controls=true}r.appendChild(v)};
+ v.onloadedmetadata=()=>{r.classList.add('real');r.innerHTML='';v.className='';v.playsInline=true;if(cfg.poster)v.poster=cfg.poster;if(loop){v.loop=true;v.autoplay=true;v.controls=false;v.muted=true;v.preload='metadata';v.setAttribute('aria-label',r.getAttribute('aria-label'));new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.25}).observe(v);const sb=document.createElement('button');sb.type='button';sb.className='vsound';const ss=()=>{sb.textContent=v.muted?'🔇 Suara mati':'🔊 Suara hidup';sb.setAttribute('aria-pressed',String(!v.muted));sb.setAttribute('aria-label',v.muted?'Aktifkan suara video':'Matikan suara video')};sb.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});ss()};ss();setTimeout(()=>r.appendChild(sb),0)}else{v.muted=false;v.controls=true}r.appendChild(v)};
 });
 
 // formulir komplain & layanan
@@ -177,3 +177,14 @@ if($('#fb')){
  $('#fb').onsubmit=e=>{e.preventDefault();const m=build();if(!m)return;window.open(`https://wa.me/${WA}?text=`+encodeURIComponent(m),'_blank');say('WhatsApp dibuka. Tekan kirim di sana.',1)};
  $('#fMail').onclick=()=>{const m=build();if(!m)return;location.href='mailto:aurabilqis147@gmail.com?subject='+encodeURIComponent('Layanan pelanggan HideSpace')+'&body='+encodeURIComponent(m);say('Aplikasi email dibuka. Tekan kirim di sana.',1)};
 }
+
+// video latar hero beranda: otomatis dipakai jika videos/hero.mp4 tersedia
+(()=>{const hp=document.querySelector('.hxPhoto');if(!hp)return;
+ const v=document.createElement('video'),calm=matchMedia('(prefers-reduced-motion:reduce)').matches;
+ v.className='hxVid';v.muted=v.loop=v.playsInline=true;v.autoplay=!calm;v.preload='metadata';v.setAttribute('aria-hidden','true');v.poster='videos/hero.jpg';
+ v.onloadedmetadata=()=>{hp.insertBefore(v,hp.firstChild);hp.classList.add('hasVid');
+  const b=document.createElement('button');b.type='button';b.className='vsound hxSound';
+  const s=()=>{b.textContent=v.muted?'🔇 Suara mati':'🔊 Suara hidup';b.setAttribute('aria-pressed',String(!v.muted));b.setAttribute('aria-label',v.muted?'Aktifkan suara video':'Matikan suara video')};
+  b.onclick=()=>{v.muted=!v.muted;if(!v.muted)v.play().catch(()=>{});s()};s();hp.appendChild(b);
+  if(!calm)new IntersectionObserver(([e])=>e.isIntersecting?v.play().catch(()=>{}):v.pause(),{threshold:.25}).observe(v)};
+ v.src='videos/hero.mp4'})();
